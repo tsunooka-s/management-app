@@ -28,19 +28,22 @@ type DatabaseConfig struct {
 	SSLMode  string
 }
 
-// Load .envから設定を読み込む
+// .envファイルから設定を読み込む
 func Load() (*Config, error) {
 
-	// .env読み込み
+	// .envファイルを読み込む
 	if err := godotenv.Load(); err != nil {
 		return nil, fmt.Errorf(".env file not found: %w", err)
 	}
 
+	// 環境変数から設定情報を取得
 	cfg := &Config{
 		Server: ServerConfig{
+			// サーバーの待ち受けポート
 			Port: os.Getenv("SERVER_PORT"),
 		},
 		Database: DatabaseConfig{
+			// データベース接続情報
 			Host:     os.Getenv("DB_HOST"),
 			Port:     os.Getenv("DB_PORT"),
 			Name:     os.Getenv("DB_NAME"),
@@ -50,5 +53,6 @@ func Load() (*Config, error) {
 		},
 	}
 
+	// 読み込んだ設定を返す
 	return cfg, nil
 }
