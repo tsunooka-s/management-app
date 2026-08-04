@@ -2,12 +2,12 @@ package main
 
 import (
 	"log"
-	"net/http"
 
 	"management-app/backend/internal/config"
+	"management-app/backend/internal/handler"
 	"management-app/backend/internal/repository/postgres"
-
-	"github.com/gin-gonic/gin"
+	"management-app/backend/internal/router"
+	"management-app/backend/internal/service"
 )
 
 func main() {
@@ -23,25 +23,20 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	// プログラム終了時にDB接続を閉じる
 	defer db.Close()
 
 	log.Println("Database connected successfully")
 
-	// Ginルーターを作成
-	router := gin.Default()
+	// 各レイヤーを生成
+	userRepository := postgres.NewUserRepository(db)
+	userService := service.NewUserService(userRepository)
+	userHandler := handler.NewUserHandler(userService)
 
-	// ヘルスチェックAPI
-	// サーバーが正常に起動しているか確認するためのエンドポイント
-	router.GET("/health", func(c *gin.Context) {
-		c.JSON(http.StatusOK, gin.H{
-			"status": "ok",
-		})
-	})
+	// ルーティング設定
+	engine := router.SetupRouter(userHandler)
 
 	// HTTPサーバーを起動
-	// 設定ファイルで指定したポート番号で待ち受ける
-	if err := router.Run(":" + cfg.Server.Port); err != nil {
+	if err := engine.Run(":" + cfg.Server.Port); err != nil {
 		log.Fatal(err)
 	}
 }
