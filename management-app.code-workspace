@@ -1,0 +1,11 @@
+{
+	"folders": [
+		{
+			"path": "source/backend"
+		},
+		{
+			"path": "source/frontend"
+		}
+	],
+	"settings": {}
+}

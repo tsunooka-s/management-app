@@ -72,18 +72,23 @@ func (h *UserHandler) FindByKey(c *gin.Context) {
 func (h *UserHandler) Create(c *gin.Context) {
 	var req request.CreateUserRequest
 
+	// リクエストJSONを取得
 	if err := c.ShouldBindJSON(&req); err != nil {
+		log.Printf("ユーザー登録リクエストエラー: %v", err)
+
 		c.JSON(http.StatusBadRequest, gin.H{
-			"message": "リクエスト内容が不正です",
+			"message": err.Error(),
 		})
 		return
 	}
 
+	// 有効状態の初期値を設定
 	activeStatus := int16(1)
 	if req.ActiveStatus != nil {
 		activeStatus = *req.ActiveStatus
 	}
 
+	// ドメインモデルを生成
 	user := &domain.User{
 		ID:            req.ID,
 		Password:      req.Password,
@@ -95,14 +100,18 @@ func (h *UserHandler) Create(c *gin.Context) {
 		CreateUserKey: req.CreateUserKey,
 	}
 
+	// ユーザーを登録
 	createdUser, err := h.userService.Create(c.Request.Context(), user)
 	if err != nil {
+		log.Printf("ユーザー登録エラー: %v", err)
+
 		c.JSON(http.StatusInternalServerError, gin.H{
-			"message": "ユーザーの登録に失敗しました",
+			"message": err.Error(),
 		})
 		return
 	}
 
+	// 登録したユーザーを返却
 	c.JSON(http.StatusCreated, response.NewUserResponse(*createdUser))
 }
 

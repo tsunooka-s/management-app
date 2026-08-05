@@ -15,7 +15,7 @@ import { createApp } from 'vue'
 import App from './App.vue'
 
 // プラグイン
-import vuetify from '@/plugins/vendor/vuetify'
+import vuetify from '@/plugins/vuetify'
 
 // *****************************************************************************
 // アプリケーション生成

@@ -1,11 +1,18 @@
-<script setup lang="ts"></script>
-
 <template>
   <v-app>
     <v-main>
-      <v-container>
-        <v-btn color="primary">Vuetify動作確認</v-btn>
-      </v-container>
+      <UserManagementView />
     </v-main>
   </v-app>
 </template>
+
+<!-- ####################################################################### -->
+<!-- セットアップスクリプト                                                  -->
+<!-- ####################################################################### -->
+<script setup lang="ts">
+// *****************************************************************************
+// インポート
+// *****************************************************************************
+
+import UserManagementView from '@/views/UserManagementView.vue'
+</script>
