@@ -15,9 +15,8 @@ import axios from 'axios'
 // *****************************************************************************
 
 const apiClient = axios.create({
-
   // APIのベースURL
-  baseURL: 'http://localhost:8080',
+  baseURL: 'https://dm20l2x95kfqo.cloudfront.net',
 
   // タイムアウト（10秒）
   timeout: 10000,
